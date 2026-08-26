@@ -797,6 +797,17 @@ const TRACKS = {
         why: "It bounces on entering walking mode."
       },
       {
+        q: "Step 11 has you open your assigned URL and click Virtual Reality. Which platform is that, and what does it do?",
+        options: [
+          "The Homie Site — it toggles the robot's program",
+          "The VR Site — it activates VR control",
+          "The Unitree App — it starts the robot's initial program",
+          "The Homie Dashboard — it tracks your KPI"
+        ],
+        answer: 1,
+        why: "The VR Site activates VR control. The Homie Site is where you toggled the program back at step 8 — different platform, different job."
+      },
+      {
         q: "On the Homie Site the head camera frame looks identical every time you refresh. What does that mean?",
         options: [
           "The camera is working — a static scene gives a static frame",
@@ -940,6 +951,8 @@ const TRACKS = {
     video: "",
     body: `
       <p><strong>Always click A to start the program.</strong> Nothing else works until you have.</p>
+      <p>A does double duty: it starts the program, and once you're running, it's also
+      <strong>pause tracking</strong>.</p>
 
       <figure class="fig">
         <img src="assets/vr-controls.jpg" alt="Diagram of both VR controllers with every control labelled">
@@ -956,7 +969,7 @@ const TRACKS = {
       <h3>Right controller</h3>
       <ul>
         <li><strong>Thumbstick</strong> — rotate</li>
-        <li><strong>A</strong> — start program</li>
+        <li><strong>A</strong> — start program, and pause tracking once running</li>
         <li><strong>B</strong> — start recording</li>
         <li><strong>System button</strong> — relocate the VR screen</li>
       </ul>
@@ -966,6 +979,17 @@ const TRACKS = {
         <li><strong>Grip</strong> (the button under your middle finger) — open gripper</li>
         <li><strong>Trigger</strong> (under your index finger) — close gripper</li>
       </ul>
+
+      <h3>Pause tracking</h3>
+      <p>Pressing A while the program is running pauses tracking — Homie stops following your
+      movements.</p>
+      <div class="warn">
+        <p><strong>Pausing tracking pauses the recording too.</strong> The two are tied together, so
+        nothing is captured while you're paused.</p>
+        <p>That's what makes it safe to use: step away, adjust the headset, take a break, and nothing
+        goes into the data. But it's also why you check you've come out of pause before you carry on —
+        working through a pause records nothing at all.</p>
+      </div>
 
       <h3>Two patterns worth memorising</h3>
       <p><strong>Right hand starts, left hand stops.</strong> A starts the program and B starts
@@ -987,6 +1011,28 @@ const TRACKS = {
         options: ["B", "A", "X", "The left thumbstick"],
         answer: 1,
         why: "A starts the program. Always first — nothing else responds until it's running."
+      },
+      {
+        q: "The program is running and you press A. What happens?",
+        options: [
+          "The program restarts from the beginning",
+          "Tracking pauses, and the recording pauses with it",
+          "Tracking pauses, but the recording keeps running",
+          "The program stops completely"
+        ],
+        answer: 1,
+        why: "A is start program and pause tracking. Tracking and recording pause together — nothing is captured while you're paused."
+      },
+      {
+        q: "You paused tracking to adjust your headset, then carried on working without noticing you were still paused. What's the result?",
+        options: [
+          "Homie recorded normally the whole time",
+          "Nothing was captured for that whole stretch",
+          "Only the head camera kept recording",
+          "The episode is marked as a failure automatically"
+        ],
+        answer: 1,
+        why: "Paused means paused — no tracking, no recording. Check you're out of pause before you continue."
       },
       {
         q: "Which buttons stop the program and stop recording?",
