@@ -462,17 +462,6 @@ const TRACKS = {
         why: "The Service tab restarts the gripper, wrist, and head camera. In the Unitree App it appears as Service Status."
       },
       {
-        q: "The tech team messages you asking to look at a problem remotely. What do you need to enable, and where?",
-        options: [
-          "Debug Mode, on the Homie Site",
-          "Debug Mode, on the VR Site",
-          "Service Status, on the Unitree App",
-          "Dataset, on the Unitree App"
-        ],
-        answer: 0,
-        why: "Debug Mode is what lets the tech team monitor and troubleshoot, and it's enabled from the Homie Site."
-      },
-      {
         q: "You want to check whether your last session actually uploaded. What are you looking at?",
         options: [
           "The Unitree App",
@@ -1247,12 +1236,12 @@ const TRACKS = {
         q: "Which of these is a failure reason?",
         options: [
           "Taking longer than expected to complete a task",
-          "Resetting the environment",
+          "Stopping a recording before the task is finished",
           "Repeating the same task type several times in a row",
           "Working in a home you've collected in before"
         ],
         answer: 1,
-        why: "Reset environment is on the list. Slow, repeated, or familiar work isn't a failure — it just isn't diverse."
+        why: "Unfinished task — recording stopped early. Slow, repeated, or familiar work isn't a failure; it just isn't diverse."
       },
       {
         q: "Why does the group of camera and file failures deserve particular attention?",
