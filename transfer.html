@@ -1,0 +1,17 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Export training progress · Homie</title><style>body{margin:10vh auto;max-width:35rem;padding:0 20px;font:16px/1.6 system-ui;color:#21392e}button{font:inherit;padding:.6em 1em;cursor:pointer}a{color:#19583d}</style>
+<main><h1>Export your training progress</h1><p>Use the browser and device where you trained. This downloads your saved name, completed modules and, if issued, your signed certificate details. Keep the file private.</p><p id="status" role="status"></p><button id="export" hidden>Download my progress</button><p>Return to <a href="https://owners-pipeline.vercel.app/training">Homie → Training</a> to import the file.</p></main>
+<script>
+const button=document.getElementById('export'), statusEl=document.getElementById('status');
+try {
+ const p=JSON.parse(localStorage.getItem('fb-onboard-v1'));
+ if(p && p.name) {
+   statusEl.textContent='Saved progress for '+p.name+' · '+(p.done||[]).length+' modules complete.';
+   button.hidden=false;
+   button.onclick=()=>{
+     const url=URL.createObjectURL(new Blob([JSON.stringify({format:'homie-training-progress-v1',progress:p})],{type:'application/json'}));
+     const a=document.createElement('a');a.href=url;a.download='homie-training-progress.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);
+   };
+ } else {statusEl.textContent='No saved training progress was found in this browser.';}
+} catch {statusEl.textContent='Saved training progress could not be read in this browser.';}
+</script></html>
